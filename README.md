@@ -1,4 +1,4 @@
-# linux-ai — arnotch
+# Arnotch
 
 A Dynamic-Island-style assistant for the Linux desktop. A small island with a robot face
 lives at the top center of the screen, and it expands to show what your coding agents
