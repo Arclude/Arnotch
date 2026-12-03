@@ -1021,8 +1021,8 @@ Window {
                         now: root.notch.now
                     }
 
-            Row {
-                        visible: root.onActivity && !root.showCard
+                    Row {
+                        visible: root.shownPlan === null
                         spacing: 14
 
                         Face {
@@ -1058,7 +1058,6 @@ Window {
                     id: agentGrid
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
-                    width: 300
                     visible: root.agentsShown
                     active: root.opened
                     bridge: root.bridge

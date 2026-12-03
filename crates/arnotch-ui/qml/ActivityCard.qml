@@ -133,6 +133,8 @@ Item {
                         }
                     }
                     Text {
+                        width: sidebar.width - 18
+                        elide: Text.ElideRight
                         text: step.modelData.label ?? step.modelData.tool
                         color: step.modelData.status === "running" ? "#f2f3f5" : "#8b909a"
                         font.pixelSize: 12

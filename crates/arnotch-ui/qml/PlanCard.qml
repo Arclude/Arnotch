@@ -73,10 +73,12 @@ Row {
 
     Column {
         anchors.verticalCenter: parent.verticalCenter
-        width: card.width - 72
+        width: card.width - 58
         spacing: 6
 
         Row {
+            id: title
+            width: parent.width
             spacing: 8
 
             Rectangle {
@@ -87,13 +89,16 @@ Row {
                 color: card.tint
             }
             Text {
+                id: planName
                 text: qsTr("%1 plan").arg(card.plan.label)
                 color: "#f2f3f5"
                 font.pixelSize: 14
                 font.weight: Font.DemiBold
             }
             Text {
-                anchors.baseline: parent.children[1].baseline
+                anchors.baseline: planName.baseline
+                width: title.width - planName.implicitWidth - 24
+                elide: Text.ElideRight
                 text: [card.plan.name, card.updatedText(card.plan.updated)].filter(t => t).join(" · ")
                 color: "#8b909a"
                 font.pixelSize: 11
@@ -108,6 +113,7 @@ Row {
 
                 required property var modelData
 
+                width: parent.width
                 spacing: 10
 
                 Text {
@@ -119,7 +125,8 @@ Row {
                 }
                 Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
-                    width: 90
+                    // What the label, the percentage and the reset leave over
+                    width: Math.max(30, windowRow.width - 52 - 38 - resetText.width - 3 * windowRow.spacing)
                     height: 5
                     radius: 2.5
                     color: "#1affffff"
@@ -142,7 +149,10 @@ Row {
                     font.features: { "tnum": 1 }
                 }
                 Text {
+                    id: resetText
                     anchors.verticalCenter: parent.verticalCenter
+                    width: Math.min(implicitWidth, windowRow.width * 0.4)
+                    elide: Text.ElideRight
                     visible: text !== ""
                     text: windowRow.modelData.resets_at ? "⟳ " + card.resetText(windowRow.modelData.resets_at) : ""
                     color: "#8b909a"

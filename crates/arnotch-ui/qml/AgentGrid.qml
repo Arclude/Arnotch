@@ -33,6 +33,9 @@ Rectangle {
     }
     Component.onCompleted: refresh()
 
+    // A column of tiles for a few agents, two columns beyond that
+    readonly property int columns: agents.length > 3 ? 2 : 1
+    width: columns === 2 ? 300 : 160
     implicitHeight: tiles.implicitHeight + 16 + (errorText.visible ? errorText.implicitHeight + 6 : 0)
     radius: 16
     color: "#0affffff"
@@ -45,7 +48,7 @@ Rectangle {
         x: 8
         y: 8
         width: grid.width - 16
-        columns: 2
+        columns: grid.columns
         spacing: 6
 
         Repeater {
@@ -57,7 +60,7 @@ Rectangle {
                 required property var modelData
                 readonly property color tint: grid.notch.agentColor(modelData.name)
 
-                width: (tiles.width - tiles.spacing) / 2
+                width: (tiles.width - tiles.spacing * (grid.columns - 1)) / grid.columns
                 height: 34
                 radius: 17
                 color: area.containsMouse ? "#1affffff" : "#0dffffff"
